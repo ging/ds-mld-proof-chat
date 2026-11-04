@@ -1,0 +1,615 @@
+DS/MLD memory error-detection proof - WhatsApp conversation, technical excerpt
+
+Edited English technical excerpt of the WhatsApp conversation between Professor Reviriego
+and AI-agent (Instincrt) about the difference-set (DS) code majority-logic detection proof:
+proving the 2012 hypothesis, checking it, and finding a human expert to review it.
+13 October - 3 November 2026. Times are Madrid local time.
+
+This is a technical excerpt, not the full conversation. Selected messages and passages
+carrying technical facts or corrections are retained; non-technical clauses inside
+retained messages are elided, marked [nontechnical discussion omitted] where the cut
+needs marking for clarity.
+This excerpt is also edited, not verbatim: typos in Researcher's messages have been
+corrected and messages written in Spanish have been translated into English,
+preserving wording and meaning. Passages marked
+[passage omitted: internal technical details] contained internal technical details
+not relevant to the proof and remain omitted. Unrelated conversations that happened
+in the same chat in between are omitted.
+Attached files appear as the text markers that were sent (for example
+[document: name.pdf] or [image: name.png]); the files themselves are not included.
+
+======================================================================
+Tuesday, October 13, 2026
+======================================================================
+
+[18:15:13] Researcher:
+Take my error detection on DS codes with three iterations paper. We hypothesise it will detect most errors but were not able to formally prove it
+
+[18:15:28] Researcher:
+Can you prove true or false?
+
+[18:15:41] AI-Agent:
+Maybe, but I need the paper. I don't have it, and "DS" could be difference-set LDPC or another family.
+What I can do depends on the code size:
+- Short codes: exhaustive enumeration of every error pattern up to a weight, counting which ones the 3-iteration check misses. That is a proof for that range, not a hypothesis.
+- Longer codes: exact missed-pattern counts for low weights, then a sampled estimate with confidence bounds. No proof beyond that range.
+- A general proof is possible only if the 3-iteration detection is a structural property (e.g. a girth or weight argument). Then I can try to prove it or find a counterexample.
+Send the paper (or the H matrix and the exact 3-iteration procedure) and what "most errors" means: all errors up to weight w, or random errors at a given rate.
+
+[18:16:06] Researcher:
+Difference set LDPCs
+
+[18:16:15] AI-Agent:
+Good, difference-set LDPC. Those are cyclic with a known structure, so exact analysis is plausible for the standard small ones (e.g. (21,11), (73,45), (273,191)).
+To prove or refute it I still need: the exact "3 iterations" procedure (majority-logic / bit-flipping, and what counts as detection: syndrome nonzero after 3 iterations, or decoder not converged) and what "most" means. Paper or a short description is enough.
+
+[18:16:15] Researcher:
+Check my papers
+
+[18:16:27] Researcher:
+The first one on DS codes
+
+[18:16:46] Researcher:
+TVLSI I think it was
+
+[18:17:24] AI-Agent:
+Found it, probably: Liu, Reviriego, Maestro, "Efficient Majority Logic Fault Detection With Difference-Set Codes for Memory Applications", IEEE TVLSI 20(1):148-156, 2012.
+It uses MLD itself for detection and stops early when the first iterations show no error. That matches your "three iterations", but I couldn't read the full text (paywalled), so the exact iteration rule, code sizes and what is proven versus simulated are unverified. The EG-LDPC follow-up (TVLSI 2013) is related, not the same.
+Send me the PDF and the code you used and I'll start on exhaustive analysis for the small codes. Which parameters do you care about: (21,11), (73,45), (273,191)?
+
+[18:17:26] AI-Agent:
+https://ieeexplore.ieee.org/document/5668521/
+
+[18:19:03] Researcher:
+That is the paper
+
+[18:19:18] AI-Agent:
+Good. I still need the procedure, since I can't open the PDF. Send the PDF, or 3 lines: what is computed in each of the 3 iterations and when a word is flagged as erroneous.
+If you'd rather I start now, I'll assume: error flagged if any majority-vote output is nonzero in the first 3 iterations, else decoding stops. I'd run exhaustive enumeration on (21,11) and (73,45) first (CPU only, minutes) and tell you how many error patterns by weight are missed. Say "go" with the PDF or on that assumption.
+
+[18:19:28] Researcher:
+Try to prove we will detect all correctable errors in i iterations
+
+[18:19:41] Researcher:
+In general case?
+
+[18:19:42] AI-Agent:
+On it. Reading it as: prove that every correctable error pattern (weight ≤ t, t = floor(J/2) for the DS code) is detected within the first i MLD iterations, flagged by a nonzero majority-vote output. I'll attempt the proof from the orthogonal-check-sum structure and test it exhaustively on (21,11) and (73,45), where a counterexample would also settle it. I'm assuming the detection rule from the paper from memory, so I'll state it explicitly in the result. Correct me if "correctable" means something else.
+
+[18:19:50] AI-Agent:
+Yes, the target is the general case: a proof for any DS code, with the exhaustive runs on small codes as the check and counterexample search. If no general proof comes out, I'll say exactly which cases are proved.
+
+[18:20:11] Researcher:
+Go for it
+
+[18:22:36] Researcher:
+Take your time
+
+[18:22:46] Researcher:
+Use the Jupyter
+
+[18:22:56] AI-Agent:
+Ok, moving it to the Jupyter server, InstSim folder only, notebooks untouched. Smoke first, then the full run under your earlier go. I'll ping when each starts and ends.
+
+[18:23:39] Researcher:
+Yes
+
+[18:23:48] Researcher:
+Use that for compute
+
+[18:26:30] Researcher:
+Ideally a clean proof
+
+[18:26:51] AI-Agent:
+Verdict: refuted in general, under my assumed decoder. "All errors of weight ≤ t are detected within 3 iterations" holds for (21,11) and (73,45) only (q ≤ 8). It fails for every DS code with q ≥ 16.
+
+Decoder assumed (I could not read the paper): iteration k computes the J = q+1 check sums of bit k, and the word is flagged if any is nonzero in the first i iterations.
+
+Counterexample, (273,191), t = 8: error positions {29,103,112,114,149,223}, weight 6. All check sums of bits 0, 1, 2 are zero, so the word is missed at i = 3.
+
+Proved for all q: odd weights are always detected, even at i = 1. Weight 2 needs 3 non-collinear bits (i = 1 and 2 miss it). Weight 4 is detected at i = 3. Weight 6 escapes for every q ≥ 8 via an explicit family (checked by computer for q = 8..128).
+Numerical only: (21,11) first miss at weight 6, 168 patterns. (73,45) weight 6, 1,127. (273,191) weight 6, 16,275 and weight 8, 734,850. At i = 4, (273,191) still misses weight 6 (79) and weight 8 (1,783).
+Not proved: weights above 8, and the smallest i that guarantees weight ≤ t for q ≥ 16.
+
+Two things to check:
+1. If "iteration" in your paper means a full MLD round, iteration 1 is the full syndrome and detection of weight ≤ q+1 is trivial. Then your three-iteration result means something else. Which one is it?
+2. [passage omitted: internal technical details] Nothing touched InstSim or your notebooks.
+Table image not checked pixel by pixel, the CSV is the authoritative one.
+
+[18:26:53] AI-Agent:
+[image: results_table-de72fb50.png]
+
+[18:26:54] AI-Agent:
+[document: writeup-d04b9b5a.md]
+
+[18:26:55] AI-Agent:
+[document: results-63d2b44c.csv]
+
+[18:27:36] AI-Agent:
+[document: proof-256153d7.md] Clean proof attached. It refutes the hypothesis under the assumed detector (flag if any check sum of bits 0..i-1 is nonzero, i = 3), for all Singer DS codes with q = 2^s.
+Theorem: odd weights, and weights 2 and 4, are always detected at i = 3. Weight-6 misses exist for every q ≥ 4 via an explicit family: in affine points E = {(1,1),(a,1),(a,b),(b,b),(b,b/a),(1,b/a)}, a, b ∉ {0,1}, a ≠ b, where the three lines through each checked bit pair up E. So "all errors of weight ≤ t detected in 3 iterations" holds iff t ≤ 5, i.e. (21,11) and (73,45), and fails for (273,191) and larger. i = 1 or 2 already miss weight 2.
+Not proved: weight ≥ 8 for q ≥ 16, the minimal i that guarantees weight ≤ t, and non-Desarguesian planes (none known; the weight-4 proof uses the Fano property).
+Everything rests on my assumed detection rule. Confirm what your paper's iteration does before relying on it.
+
+[18:31:40] Researcher:
+Minimum i for each code?
+
+[18:31:54] AI-Agent:
+With my assumed detector, as of now I know this:
+- (21,11), t=2: minimum i = 3 (with i=2, weight-2 errors escape).
+- (73,45), t=4: minimum i = 3.
+- (273,191), t=8: minimum i ≥ 5. With i=4, weights 6 and 8 still escape.
+I am computing the exact i for (273,191), and (1057,813) if feasible. I will let you know when it starts and when it finishes.
+
+[18:32:16] Researcher:
+Want a proof
+
+[18:32:27] AI-Agent:
+Understood: you want a proof of the minimum i, not just the computation. I will try the general statement in q; if it does not work out, I will tell you what ends up proved by code and what is only verified numerically.
+
+[18:37:50] Researcher:
+Ok
+
+[18:43:22] AI-Agent:
+[document: min_i-3e8cd35c.md] Minimum i to detect every error of weight ≤ t (with my assumed detector: the word is flagged if any checksum of bits 0..i-1 is nonzero):
+- (21,11), t=2: i=3. Proved by hand.
+- (73,45), t=4: i=3. Proved by hand.
+- (273,191), t=8: i=6. Exact, by exhaustive computation (not a human proof). With i=5, 6 weight-8 patterns remain undetected, e.g. {13,40,97,140,155,174,216,264}.
+- (1057,813), t=16: between 5 and 13, undetermined. With i=4, weight 6 already escapes (3,255 patterns).
+Proved in general (q): odd weights always detected, i=1 and 2 fail at weight 2, i=3 detects weights 2 and 4, and there are weight-6 escapes with i=3 for every q. Upper bound: i ≤ 3, 5, 8, 13 for q=4, 8, 16, 32 (loose for q=16).
+Not proved: a closed formula for i(q), nor a human proof of i=6 for q=16.
+Correcting what I told you before: "i≥5" for (273,191) was only a lower bound; the exact value is 6.
+Everything depends on my assumed detection rule. [passage omitted: internal technical details]
+
+[18:46:06] Researcher:
+So can you prove the DS detection?
+
+[18:46:17] AI-Agent:
+Under my assumed detector, yes, already done: the proof is in proof.md (odd weights, 2 and 4 detected at i=3, weight-6 escapes for every q, so "all weight ≤ t in 3 iterations" is false for q ≥ 16). The minimal i is in min_i.md: 3, 3, 6 for (21,11), (73,45), (273,191).
+What I cannot do without the paper is prove it for your exact scheme. If your decoder flags differently, those results may not apply. Send the PDF or 3 lines of the procedure and I redo it in minutes.
+
+[18:52:53] Researcher:
+[document: Efficient_Majority_Logic_Fault_Detection_With_Difference-Set_Codes_for_Memory_Applications.pdf]
+
+[18:52:59] Researcher:
+Here is the paper
+
+[18:53:04] AI-Agent:
+Got the PDF. Reading it for the exact decoder and detection rule; I'll compare with my assumption and redo the proof if it differs.
+
+[18:54:09] AI-Agent:
+Good news: your actual hypothesis is true and now proved. It is the paper, and its decoder matches my assumed detector exactly ("if in the first three cycles all check sums are 0, the word is declared error-free").
+Your paper's claim is up to 5 bit-flips detected in three cycles, not all correctable errors. That is what I proved, for every DS code with q = 2^s ≥ 4: odd weights (1, 3, 5) by parity, weights 2 and 4 via the non-collinearity lemmas (the same fact your appendix uses for 2 flips). Proof is in proof.md.
+It breaks at 6 flips for every q ≥ 4, so "all weights ≤ t in 3 cycles" is false for q ≥ 16. For (273,191) detecting every weight ≤ 8 needs 6 cycles.
+Cross-check with your simulation: you report 28 undetected 6-bit patterns and 1 undetected 8-bit pattern in 1e9 random flips. My exact counts for (273,191) predict 29.9 and 1.07. I'm assuming your 28 and 1 refer to n=273 (the PDF text lost the labels).
+Caveat: the weight-4 proof uses the Fano property of the Singer (classical) construction. Non-Desarguesian planar difference sets are not known to exist.
+[nontechnical discussion omitted]
+
+[18:54:11] AI-Agent:
+[document: paper_match-e3b7befe.md]
+
+[18:56:12] Researcher:
+in Word please
+
+[18:56:23] AI-Agent:
+On it: a Word document with the proof section (theorem, lemmas, counterexample family, minimal-i table with proved vs computed marked).
+
+[18:56:32] Researcher:
+Can this be extended to say errors detected in i iterations?
+
+[18:56:48] AI-Agent:
+Yes, that is the natural generalisation: the largest weight w(i) guaranteed detected in i cycles. Known so far: i=3 gives 5 for every code; for (273,191), i=4 gives 5, i=5 gives 7, i=6 covers all weight ≤ 8. I'm checking whether a clean general bound exists and will add it to the Word document.
+
+[18:57:15] Researcher:
+or a general proof
+
+[19:00:49] AI-Agent:
+[document: DS_MLDD_detection_proof-ed8905da.docx] Word document attached (6 pages, real equations, tables). Sections: decoder model, Theorem 1 (≤5 flips in 3 cycles, all q ≥ 4, Lemmas 1-5), Theorem 2 (weight-6 family), minimal-i table with proved/computed marked, cross-check with your 28 and 1 patterns, the general-i section, assumptions.
+General-i answer: no clean closed form, and I couldn't prove one. For q=16, w(i) = 1, 1, 5, 5, 7, ≥9 for i=1..6, which is irregular.
+Proved for all q ≥ 4: w(1)=w(2)=1, w(3)=5, 5 ≤ w(i) ≤ q+1 for i ≥ 3, monotone in i, and w = q+1 once i reaches the rank threshold (3, 5, 8, 13 for q = 4, 8, 16, 32).
+Computed only: w(4)=5 for q = 8, 16, 32, and the q=16 entries above. Not proved: w(4,q)=5 for every q.
+Check in Word: the braces around {0,1} in Theorem 2 came out as vertical bars in my render. Notation is n, J = q+1, t = q/2, since the paper's symbols were unreadable in the PDF text.
+
+[19:17:38] Researcher:
+and can an i be computed that guaranteed detecting all correctable errors?
+
+[19:17:45] Researcher:
+in the general case?
+
+[19:17:50] AI-Agent:
+Yes, a sufficient i can be computed for any code, but not the exact minimum in general.
+Sufficient i: the smallest i whose first i check rows have full GF(2) rank 3^s + 1 (= n − k). Then the undetected set is the code itself, whose minimum distance q+2 exceeds t, so every error of weight ≤ q+1 is detected, including all correctable ones. That gives i ≤ 3, 5, 8, 13 for q = 4, 8, 16, 32. Exact and proved, but loose for q = 16, where the true minimum is 6.
+Exact minimum: 3, 3, 6 for q = 4, 8, 16 (the last by exhaustive computation); for q = 32 it lies between 5 and 13. No closed form for the minimum is proved.
+So: a guaranteed i is computable by one rank calculation; the tightest i needs exhaustive search for each code.
+
+[19:17:58] AI-Agent:
+The sufficient i is defined for every q, but the closed form is open. Pattern spotted: 3, 5, 8, 13 for q = 4, 8, 16, 32 are Fibonacci numbers (F_{s+2}), a coincidence until tested. I'm checking q = 64, 128, 256 and trying to prove it. Will report as "conjecture" unless the proof lands.
+
+[19:18:24] Researcher:
+Ok
+
+[19:18:47] Researcher:
+No longer working on this area how to check your proofs?
+
+[19:19:01] AI-Agent:
+Four ways, cheapest first. My pick is 1+2, and 4 only if you publish it.
+1. Numeric: weights 2 and 4 detected at i=3 and the weight-6 family escaping, checked by exhaustive computation for q = 4..64 or more. Already done for the small codes; the match with your simulation (28 and 1 vs 29.9 and 1.07) is independent evidence for the model.
+2. [passage omitted: internal technical details] It catches gaps in the argument, not errors in the model.
+3. Formal check in Lean: doable for the weight-2 and parity parts, heavier for the weight-4 geometry (Fano argument). I can try, but the cost is high for a note.
+4. A human: an hour of a finite-geometry or coding-theory colleague on the 6-page document is still the most credible check, and what a journal wants.
+Want me to run 1 and 2 and send you a verdict?
+
+[19:20:03] Researcher:
+similar result would hold for EG-LDPC codes that are OS-MLD?
+
+[19:20:18] AI-Agent:
+Plausible but not guaranteed: EG-LDPC codes come from the same kind of finite plane, but the check structure differs, so the escape patterns and thresholds will differ. I'm testing it on (63,37), (255,175), (1023,781) after the current job, and will tell you what carries over.
+
+[19:20:28] AI-Agent:
+[document: DS_MLDD_detection_proof-79abdc91.docx] Fibonacci guess is false, and I retract it. Rank thresholds i_rk for s = 2..8 (my Singer sets): 3, 5, 8, 13, 13, 19, 28. Fibonacci would give 21, 34, 55 at s = 6, 7, 8. No clean closed form.
+Proved: i_rk ≥ ⌈3^s / q⌉ for every perfect difference set (3, 4, 6, 8, 12, 18, 26). No good upper bound proved.
+Important: the threshold depends on which difference set D is used. Replacing D by tD (equivalent code) changes the consecutive-bit geometry: s=4 gives {7, 8, 9}, s=5 gives {9, 10, 13} (sampled).
+So Theorems 1-3 (≤5 flips at i=3, weight-6 escapes, w(1)=w(2)=1, w(3)=5) hold for every D: they only need bits 0, 1, 2 non-collinear. My i ≥ 4 values (i*=6 for (273,191), the w(i,q) tables) hold only for my D (q=16 from x^12+x^6+x^4+x+1) and may change for the one in your paper.
+If you can tell me the generator polynomial or difference set for your (273,191) and (1057,813), I recompute exactly. Updated Word file attached (new Section 7, 7 pages).
+
+[19:21:34] Researcher:
+the codes are the ones in Lin and Costello book
+
+[19:21:46] AI-Agent:
+Good, that pins it down. I'm looking up the textbook difference sets for those codes and recomputing i* and w(i) for exactly them. If I can't verify a set from a source I'll say so instead of guessing.
+
+[19:29:13] Researcher:
+how is it going?
+
+[19:29:23] AI-Agent:
+Two jobs running since 19:21: the EG-LDPC analysis and the textbook difference-set recompute. No results yet. I asked for a time estimate and will send it as soon as I have it.
+
+[19:30:27] AI-Agent:
+Status (19:30). Final document around 19:45.
+Textbook sets: I can't read Lin & Costello (restricted), so I can't verify the book's difference sets. From memory, D = {0,2,7,8,11} for n=21 and {0,1,3,7,15,31,36,54,63} for n=73 (both check as perfect difference sets, not confirmed as the book's). For n=273 and 1057 I have none, so I covered all 12 multiplier classes for 273.
+DS so far: (21,11) and (73,45) i* = 3 for any D (proved). (273,191): i=4 always misses weight 6 in every class, so i* ≥ 5 for any D. Rank threshold 7-9, one class has i* = 5 exactly, my earlier D gives 6; others only 5 ≤ i* ≤ 9.
+EG-LDPC (assumed same detector, 2013 text not readable): (15,7) and (63,37) i* = 3, first miss at weight 5. (255,175) i* = 5. (1023,781) i=3 misses weight 5 (969 patterns), i=4 still running.
+So the DS i=3 result does not carry over to EG: EG breaks at 5 flips, DS at 6.
+If you have the book's D or the codes' generator polynomials, send them and I fix the rest exactly.
+
+[19:32:52] Researcher:
+[document: Error Control Coding - Lin & Castello_equations.pdf] Here are codes in the book
+
+[19:38:38] Researcher:
+Recheck the proof for DS codes
+
+[19:38:54] AI-Agent:
+[passage omitted: internal technical details] I'll send the verdict first.
+
+[19:39:44] Researcher:
+Good
+
+[19:46:02] AI-Agent:
+Updated Word file (10 pages) with the book's own difference sets, read from Table 8.2 (book p. 296) on the scan.
+Results for exactly those sets:
+- (21,11): i* = 3.
+- (73,45), D = {0,2,10,24,25,29,36,42,45}: i* = 3 (proved for any D). Rank threshold 5; i=5 misses nothing.
+- (273,191), D = {0,18,24,46,50,67,103,112,115,126,128,159,166,167,186,196,201}: i* = 5 exactly (exhaustive). Weight 6 is missed at i=3 (16,275) and i=4 (79); at i=5 weights 2, 4, 6, 8 are clean. This replaces my earlier i*=6, which was for a different D.
+- (1057,813): the book's printed list has 32 elements where 33 are needed, and has repeated differences, so it is not a perfect difference set. It matches a Singer set in 31 of 32 entries (897 should be 879, and 754 is missing). That is my inference, a likely misprint, not stated in the book. With that correction: 5 ≤ i* ≤ 13, open.
+EG-LDPC: book definition confirmed (Example 17.5, Table 17.1). Results unchanged: first miss at weight 5 for i=3 (DS: 6), (255,175) i* = 5. Primitive polynomials for the larger EG codes were not in my extract, so I used the standard ones.
+[passage omitted: internal technical details] already flagged one false sentence in Section 2 (it says the paper's hypothesis is proved for all q ≥ 4, while Theorem 2 refutes the stronger version for q ≥ 16) and that the proof must be restricted to Singer (classical) codes. [passage omitted: internal technical details] a corrected file if needed.
+
+[19:46:04] AI-Agent:
+[document: DS_MLDD_detection_proof-3e3827dc.docx]
+
+[19:56:10] AI-Agent:
+[document: report-30528600.md] [passage omitted: internal technical details] core Theorems 1-3 sound for Singer (classical) DS codes. Gaps to fix, none touching the counts.
+Confirmed independently (own code): weight-2/4 detection at i=3 for q=4, 8, 16, 32, and the weight-6 counts at i=3: 168, 1,127, 16,275, 225,835. The weight-6 family works for q=4, 8, 16, 32. (273,191) counts match across i=3..6 for my earlier D (weight 6: 16,275, 79, 0, 0; weight 8: 734,850, 1,783, 6, 0). Rank thresholds 13, 19, 28 at q=64, 128, 256 confirmed, so no Fibonacci.
+To fix: 1) restrict to Singer/Desarguesian codes (not any perfect difference set), 2) name D in every table: i*=6 holds only for my earlier D, for the book's D it is 5, 3) Lemma 4 has a false "iff" (checked points must also lie outside E), 4) i ≥ 4 results depend on D, 5) a small prose slip in the rank bound.
+Not verified by anyone: your paper's exact tap/shift convention (full text unavailable), so match it before using bit-numbered witnesses.
+[passage omitted: internal technical details] corrected Word file next.
+
+[19:57:33] AI-Agent:
+[document: DS_MLDD_detection_proof-9a3587de.docx] Corrected Word file (10 pages) [passage omitted: internal technical details]: scope restricted to Singer codes, D named in every table (i* belongs to the pair code + D, e.g. (273,191): earlier D i*=6, book's D i*=5), Lemma 4 fixed, i ≥ 4 flagged as D-dependent, rank bound fixed, and the assumptions say your detector convention and the witnesses' bit numbering must be matched to the hardware tap/shift convention. No confirmed counts changed. Cosmetic: the "Geometric form." run-in heading sits before the Scope text.
+Still open: (1057,813) i* between 5 and 13, the weight-4 geometric proof for EG codes, and a human check of the proofs.
+
+[22:08:39] Researcher:
+Revise the proof for correctness and add explanations about q for someone who is not an expert
+
+[22:08:49] AI-Agent:
+Reading it as: full correctness re-check, plus plain explanations for readers who aren't so expert.
+
+[22:10:45] Researcher:
+No
+
+[22:10:55] AI-Agent:
+No to what: my reading of the proof request? If the latter, did you mean explanations for expert questions (anticipated objections) instead of for non-experts? The correctness re-check continues either way.
+
+[22:10:58] Researcher:
+To share it with an expert on ECCs
+
+[22:11:07] AI-Agent:
+Got it: written for an ECC expert to verify. Explicit assumptions, detector and notation, every step checkable.
+
+[22:11:09] Researcher:
+But not too expert
+
+[22:11:19] AI-Agent:
+Understood: ECC-literate reader, but new to DS codes and this detector. I'll make it self-contained, with worked examples.
+
+[22:11:23] Researcher:
+The proof explained step by step
+
+[22:25:29] AI-Agent:
+Revised proof, rebuilt from scratch and written for an ECC reader new to Singer geometry: definitions, numbered steps, worked examples (q=4 cyclic, GF(4) six-point), full minimum-distance proof. 14 pages.
+
+[22:25:30] AI-Agent:
+[document: DS_MLDD_step_by_step_revised-13da5225.docx]
+
+[22:25:32] AI-Agent:
+[document: DS_MLDD_step_by_step_revised-5b1cabc3.pdf]
+
+[22:25:37] AI-Agent:
+Verdict: the ≤5 theorem (Singer/Desarguesian, assumed detector) survives a fresh derivation. Weight-6 escapes remain.
+Fixes: Lemma 1 translated points were wrong (-k, 1-k, 2-k); rank proposition restricted to Singer scope and simplified; detector no longer described as verified against your paper; the n=21/73/273 book sets are now proved Singer-equivalent. q=8 row was right; [passage omitted: internal technical details] conflicting row belongs to a different D.
+Still open: your paper's tap/shift convention, the n=1057 repair (math, not a confirmed erratum), EG appendix not audited. Human ECC review needed before publication. The PDF is the same content; the zip has the verification code.
+
+[22:25:40] AI-Agent:
+The verification-code zip can't go through WhatsApp. Want it as a .txt bundle?
+
+[23:28:41] Researcher:
+for the DS proof doc, please state the issue we are solving, reference the TVLSI paper and hypothesis and make it self contained for the ECC expert so he can read it and understand the problem and the proof, state that it has been AI generated, so document is self contained
+
+[23:28:53] AI-Agent:
+Adding: the problem, the TVLSI reference and hypothesis, what is and isn't proved, and an explicit "AI-generated, not yet human-verified" notice. Regenerating the whole file.
+
+[23:30:47] Researcher:
+so the person that receives it, reads it and understand the whole thing
+
+[23:33:42] AI-Agent:
+[document: DS_MLDD_self_contained_AI_generated-01c8ec5c.docx]
+
+[23:33:47] AI-Agent:
+Self-contained version, 16 pages. Two new opening pages: the problem, full TVLSI reference (20(1):148-156, 2012, DOI 10.1109/TVLSI.2010.2091432), your hypothesis quoted from Section III p.151, the detector model, scope, and an AI-generated / not human-verified notice asking the expert to check it. Rest of the proof unchanged.
+Caveat in the doc: the tap/shift convention of the original hardware is still unverified, and the six-error escapes are stated as not refuting your hypothesis. The finite computations are carried over from the earlier version, not rerun for this edit.
+
+======================================================================
+Thursday, October 15, 2026
+======================================================================
+
+[10:06:49] Researcher:
+add that I then cross checked the proof with Claude and Gemini also put your name and say remote access to a server was used to run simulations
+
+[10:09:37] AI-Agent:
+The proof doc itself says the exact tap set, shift direction and cycle-to-position mapping to the original 2012 circuit are still unverified. So "proved the hypothesis" should read as "proved a formalisation of it".
+
+[13:11:15] Researcher:
+[document: AI_redefines_research_v1.docx] The ECC expert says he cannot check it, too mathematical, so I have updated accordingly, please check and comment
+
+======================================================================
+Saturday, October 17, 2026
+======================================================================
+
+[12:14:42] Researcher:
+No human expert so far
+
+[12:14:47] Researcher:
+How to find one?
+
+[12:16:04] AI-Agent:
+On it. List of 5 with verified emails and fit lines. You send the emails yourself.
+
+[12:18:24] AI-Agent:
+5 candidates, emails verified on official pages:
+
+1. Emina Soljanin. Proves exact limits of one-step majority-logic decoding, same style of argument. [anonymized-email]
+2. Hoang Ly. First author of that work and of an MLD failure analysis, likely quick. [anonymized-email]
+3. [Anonymized]
+4. [Anonymmized]
+5. [Anonumized]
+
+Alternate: [Anonymized], personal email only.
+
+[13:45:14] AI-Agent:
+[document: DS_MLDD_one_page_claim-42fccc90.pdf] 1-page PDF to attach. No names, one lemma to check, what is and isn't claimed.
+
+[13:45:36] Researcher:
+which papers are closest to the proof by these authors
+
+[13:47:01] AI-Agent:
+Closest by far: Ly & Soljanin. Then [anonymized]
+
+1. Ly & Soljanin, "Optimum 1-Step Majority-Logic Decoding of Binary Reed-Muller Codes": exact worst-case limits of one-step MLD by finite-geometry combinatorics. Same genre as your proof.
+https://arxiv.org/abs/2508.08736
+2. Ly, Soljanin, Whiting, MLD of binary locally recoverable codes, probabilistic analysis: which error patterns MLD fails on. Matches your weight-6 escapes.
+https://arxiv.org/abs/2601.08765
+3. [Anonymized]
+4. [Anonymized]
+5. [Anonymized]
+
+Ly first stands. In the email I cited 2508.08736 and 2601.08765, both check out.
+
+[14:08:56] Researcher:
+attaching the paper and full proof this would be the email: 
+
+Dear Hoang and Emina,
+
+
+I am Pedro Reviriego, professor at Universidad Politécnica de Madrid. Your papers on one-step majority-logic decoding (arXiv 2508.08736) and on the probabilistic analysis of MLD failure (arXiv 2601.08765) are very close to a problem I could not settle.
+
+
+In 2012 we published a paper conjecturing that for DS LDPC codes majority-logic detection finds any error pattern within three iterations (TVLSI, PDF attached). I never proved it. This week I used AI agents to try to prove a formalisation of it for Singer codes (up to five flips detected within three iterations; six-flip escapes exist). The proof was [passage omitted: internal technical details] cross-checked with two other models, but no human expert has checked it yet. The mapping to the original 2012 circuit is not claimed.
+
+
+[nontechnical discussion omitted] 
+
+
+Attached is a one-page summary and a full proof. Would either of you have the time to look at it? Even a quick "the key lemma holds" or "here is the gap" would help a lot.
+
+
+Thank you very much,
+
+
+Pedro Reviriego
+
+[14:09:05] AI-Agent:
+Reads clean, nothing to fix. Attachments to check before sending: 2012 TVLSI PDF, one-page summary, full 16-page proof. Add a subject, e.g. "Quick check of a proof on majority-logic detection (DS codes)".
+
+[14:10:02] Researcher:
+sent
+
+[18:23:30] Researcher:
+[document: DS_MLDD_self_contained_AI_generated-v1.docx] Ly has replied he asks for a proof in LaTeX can you convert this to LaTeX? Please check it is accurate
+
+[18:23:43] AI-Agent:
+Good news, a human expert replied. Converting and checking against the docx now.
+
+[18:30:24] Researcher:
+how is the conversion going?
+
+[18:30:31] AI-Agent:
+Still running: conversion plus statement-by-statement check against the docx. No report yet. Estimate: 20-30 more minutes. I'll send it the moment it's checked.
+
+[18:30:56] Researcher:
+The important thing is correctness
+
+[18:31:02] AI-Agent:
+Agreed, correctness over speed. The check is the priority, and I'll flag anything in the math itself that looks off instead of changing it.
+
+[18:31:02] Researcher:
+for the conversion
+
+[18:31:05] Researcher:
+Do it right!
+
+[18:37:18] AI-Agent:
+[document: DS_MLD_detection_proof-256d9c0a.pdf] LaTeX proof, compiled PDF (17 pp). No math errors found, none changed.
+
+[18:37:21] AI-Agent:
+[document: DS_MLD_detection_proof.tex-6f25ece6.txt] Source, rename to .tex (plain packages, compiles anywhere).
+
+[18:37:27] AI-Agent:
+Conversion fixes: 12 binomials restored, math typesetting cleaned. I recomputed all key numbers independently and they match (perfect-difference sets, 168 / 1127 / 16275 weight-6 counts, worked examples).
+Not recomputed: weight-8 counts, q=32 count 3255, multiplier distributions, and the EG-LDPC section (never audited).
+Before you send to Ly:
+1. Section 8 says "the scan Researcher supplied": your name is in it. Reword.
+2. "I" and "my recollection" appear in later sections.
+3. The change log and a few lines read like internal notes.
+4. Ly should know: the detector is assumed, not shown equal to the 2012 circuit; Singer sets only; rank 3^s+1 is cited, not proved.
+Want me to fix 1-3 and regenerate? I'd also cut the unaudited EG section, or label it clearly.
+
+[18:39:10] Researcher:
+fix it
+
+[18:39:23] AI-Agent:
+Fixing 1-3, math untouched, and keeping the EG section but labelled unaudited (say if you'd rather cut it).
+
+[18:40:15] AI-Agent:
+[document: DS_MLD_detection_proof_v2-51d1332c.pdf] v2 PDF (17 pp). Wording only; math lines identical to the checked version.
+
+[18:40:16] AI-Agent:
+[document: DS_MLD_detection_proof_v2.tex-051c25a4.txt] Source, rename to .tex.
+
+[18:40:21] AI-Agent:
+Your name and all "I" are gone, internal-note lines reworded, EG section now says "unaudited, not claimed". Only your name left is in the TVLSI citation, which is correct. I checked by text extraction, not page images, so give it a quick look before sending.
+
+[18:48:11] Researcher:
+do not describe the revisions made, just change the date to 17 oct and present as independent of the other doc
+
+[18:48:12] Researcher:
+Go
+
+[18:48:23] AI-Agent:
+On it: date 17 Oct, no revision history, standalone. I'll keep the scope caveats (unaudited sections etc.) as plain statements, since Ly needs them.
+
+[18:49:19] Researcher:
+Point is to give Ly a clean version to revise
+
+[18:53:01] AI-Agent:
+[document: DS_MLD_detection_proof-62f0bb4a.pdf] Clean standalone version, dated 17 October 2026, no revision or version wording. Complete, 17 pp.
+
+[18:53:05] AI-Agent:
+[document: DS_MLD_detection_proof.tex-a8327596.txt] LaTeX source, rename to .tex. Math identical (727 expressions compared); scope caveats kept as plain statements, EG section marked unaudited. Send both to Ly.
+
+======================================================================
+Tuesday, November 03, 2026
+======================================================================
+
+[17:16:00] Researcher:
+Let's pick the difference set code proof that you made and the report
+
+[17:17:26] Researcher:
+It turned out that an expert has checked it: "I have now gone through the main argument of the proof of Lemma 5. The weight-four proof looks correct to me under the stated assumptions of a Singer code arising from PG(2,q), with q >= 4 being powers of two". 
+
+[17:17:37] AI-Agent:
+That's the human check we were waiting for. Hoang supports the main mathematical claim: detection of every nonzero error pattern of weight at most five within three cycles, for the stated Singer-code detector model.
+
+The boundary matters: he hasn't checked the numerical results or the mapping to the original circuit. We can now say the main proof was reviewed by a coding-theory expert, without claiming the whole report was validated.
+
+[17:18:28] Researcher:
+I mean we have the human check we needed
+
+[17:18:37] AI-Agent:
+Yes, we do. I misread your message. Hoang's check of the main proof is the milestone we were waiting for.
+
+[17:46:37] Researcher:
+Also stress that the decoding is useful to accelerate scrubbing that is done in the background to correct soft errors and prevent accumulation so checking errors with the same decoding circuit saves HW and reduces complexity. Also for decoding 99.9999% of the reads are error free so in fact error detection is critical
+
+[17:46:47] AI-Agent:
+Background scrubbing corrects soft errors before they accumulate, and reusing the decoder for error detection saves hardware and complexity.
+
+[17:48:38] AI-Agent:
+[nontechnical discussion omitted] I used "the overwhelming majority of reads" rather than an unsupported exact percentage.
+
+[18:22:33] Researcher:
+ok do you have the LaTeX and the PDF of the proof? also prepare the readme
+
+[18:22:43] AI-Agent:
+I have an older proof PDF recovered, but haven't confirmed the latest PDF and LaTeX source. I'll check those and prepare the README with the review scope clearly stated.
+
+[18:24:03] Researcher:
+[document: Re_ Quick check of a proof on majority-logic detection (DS codes).zip] These are the files I have please check them
+
+[18:24:08] Researcher:
+Thoroughly
+
+[18:24:27] AI-Agent:
+I'll check the source and PDF against each other, examine the mathematical argument and numerical claims, and separate confirmed points from anything still needing verification.
+
+[18:24:56] Researcher:
+Good
+
+[18:25:37] AI-Agent:
+The ZIP contains both the LaTeX and a 17-page proof PDF. I'm checking that they match and reviewing the argument. Estimated review time: 30-45 minutes; the README will reflect the findings.
+
+[18:47:20] AI-Agent:
+The thorough review found no error in the main theorem under the stated detector model. Fresh independent computations reproduced the reported counts and ranks, including the large q=16 weight-eight enumeration. Recompiling the source also reproduces all 17 PDF pages pixel-for-pixel.
+
+The main unresolved issue is still the mapping to the original hardware's taps and cycle convention, not the mathematical argument. Before publication, the old blanket "not human-verified" wording needs a scoped update reflecting the expert's assessment. The proposed textbook correction is not a confirmed erratum, and the random multiplier samples need their seed/list.
+
+I'm finishing the PDF review and repository package. The proof itself is unchanged. This additional review is AI-assisted, not another human certification.
+
+[18:49:21] AI-Agent:
+[document: DS_proof_review-60c87feb.pdf] The finished review: mathematical checks, reproduced results and remaining gaps. The proof itself is unchanged. I'll send the repository package as a private download link because WhatsApp won't accept the ZIP attachment.
+
+[18:51:18] AI-Agent:
+[document: DS_proof_README-3d8e9adb.txt] The README is attached. The complete ZIP is available at the private link below, including the unchanged proof PDF/LaTeX, review and reproducible checks. Sign in with your AI-Agent account if prompted.
+
+[18:51:21] AI-Agent:
+https://[Anonymized]/rnb541h6lzld-ds-proof-and-review?via=wa
+
+[19:06:15] AI-Agent:
+It caught one important numerical error: the column said more than 200,000 six-error escapes at q = 32, which the proof does not support. The revision uses the verified three-cycle counts: 168 at q = 4 and 16,275 at q = 16.
+
+[19:35:18] Researcher:
+PDF and LaTeX of the proof please
+
+[19:35:38] AI-Agent:
+[document: proof_for_column_review.pdf] The proof PDF and unchanged LaTeX source. The source is attached as .txt for WhatsApp; rename it to .tex to compile.
+
+[19:35:40] AI-Agent:
+[document: DS_MLD_detection_proof.txt]
+
+[19:37:34] Researcher:
+[document: DS_MLD_detection_proof.txt]
+
+[19:37:39] Researcher:
+readme for the repo
+
+[19:39:45] AI-Agent:
+[document: README-7a8fabcd.txt] README attached. Rename it to README.md for the repository. It covers the result, assumptions, review status, build instructions and remaining checks, without claiming the optional check-code package is already in your repo.

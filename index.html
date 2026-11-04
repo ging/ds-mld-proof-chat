@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS/MLD memory error-detection proof - WhatsApp conversation, technical excerpt</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; background:#ffffff; }
+.page { max-width: 860px; margin: 0 auto; }
+.intro { background:#ffffff; margin: 24px 16px; padding: 20px 24px; border-radius: 10px;
+  border: 1px solid #e9edef; color:#111b21; line-height:1.5; }
+.intro h1 { font-size: 1.35rem; margin: 0 0 10px; }
+.intro p { margin: 0 0 10px; }
+.intro ul { margin: 6px 0 0; padding-left: 20px; }
+.intro li { margin-bottom: 6px; }
+.chat { background:#f0f2f5; margin: 0 16px 24px; padding: 18px 10px 26px; border-radius: 10px; overflow:hidden; border: 1px solid #e9edef; }
+.day { text-align:center; margin: 12px 0; clear: both; }
+.day span { background:#e7f2f8; color:#54656f; font-size:12.5px; padding:5px 12px;
+  border-radius:7.5px; box-shadow:0 1px .5px rgba(11,20,26,.13); text-transform:uppercase; }
+.msg { max-width: 72%; margin: 3px 8px; padding: 6px 9px 4px; border-radius: 7.5px;
+  box-shadow: 0 1px .5px rgba(11,20,26,.13); font-size: 14.2px; line-height: 1.38; color:#111b21; }
+.msg.in { float:left; clear:both; background:#ffffff; border:1px solid #e9edef; border-top-left-radius:0; }
+.msg.out { float:right; clear:both; background:#d9fdd3; border-top-right-radius:0; }
+.sender { font-size: 12.8px; font-weight: 600; margin-bottom: 2px; }
+.body p { margin: 0 0 6px; }
+.body p:last-child { margin-bottom: 0; }
+.body ul, .body ol { margin: 4px 0 6px; padding-left: 22px; }
+.body li { margin-bottom: 3px; }
+.body code { background: rgba(0,0,0,.06); padding: 1px 4px; border-radius: 4px; font-size: 13px; }
+.body a { color:#027eb5; word-break: break-all; }
+.time { float: right; font-size: 11px; color:#667781; margin: 10px 0 0 10px; }
+.omitted { font-style: italic; color:#8696a0; font-size: 12.5px; }
+.att { font-style: italic; color:#54656f; }
+.att::before { content: "\1F4CE\00A0"; font-style: normal; }
+.footer { color:#8696a0; font-size:12px; text-align:center; padding: 0 16px 24px; }
+@media (max-width: 600px) { .msg { max-width: 85%; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="intro">
+    <h1>DS/MLD memory error-detection proof - WhatsApp conversation, technical excerpt</h1>
+    <p>Edited English technical excerpt of the WhatsApp conversation between Professor Reviriego and AI-agent (Instinct) about the difference-set (DS) code majority-logic detection proof: proving the 2012 hypothesis, checking it, and finding a human expert to review it. 13 October - 3 November 2026. Times are Madrid local time.</p>
+    <p>This is a technical excerpt, not the full conversation. Selected messages and passages carrying technical facts or corrections are retained; non-technical clauses inside retained messages are elided, marked <span class="omitted">[nontechnical discussion omitted]</span> where the cut needs marking for clarity. This excerpt is also edited, not verbatim: typos in Researcher's messages have been corrected and messages written in Spanish have been translated into English, preserving wording and meaning. Passages marked <span class="omitted">[passage omitted: internal technical details]</span> contained internal technical details not relevant to the proof and remain omitted. Unrelated conversations that happened in the same chat in between are omitted. Attached files appear as the text markers that were sent (for example <span class="att">document: name.pdf</span> or <span class="att">image: name.png</span>); the files themselves are not included.</p>
+  </div>
+  <div class="chat">
+<div class="day"><span>Tuesday, October 13, 2026</span></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Take my error detection on DS codes with three iterations paper. We hypothesise it will detect most errors but were not able to formally prove it</p>
+<span class="time">18:15</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Can you prove true or false?</p>
+<span class="time">18:15</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Maybe, but I need the paper. I don't have it, and &quot;DS&quot; could be difference-set LDPC or another family.
+What I can do depends on the code size:</p>
+<ul>
+<li>Short codes: exhaustive enumeration of every error pattern up to a weight, counting which ones the 3-iteration check misses. That is a proof for that range, not a hypothesis.</li>
+<li>Longer codes: exact missed-pattern counts for low weights, then a sampled estimate with confidence bounds. No proof beyond that range.</li>
+<li>A general proof is possible only if the 3-iteration detection is a structural property (e.g. a girth or weight argument). Then I can try to prove it or find a counterexample.
+Send the paper (or the H matrix and the exact 3-iteration procedure) and what &quot;most errors&quot; means: all errors up to weight w, or random errors at a given rate.</li>
+</ul>
+<span class="time">18:15</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Difference set LDPCs</p>
+<span class="time">18:16</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Good, difference-set LDPC. Those are cyclic with a known structure, so exact analysis is plausible for the standard small ones (e.g. (21,11), (73,45), (273,191)).
+To prove or refute it I still need: the exact &quot;3 iterations&quot; procedure (majority-logic / bit-flipping, and what counts as detection: syndrome nonzero after 3 iterations, or decoder not converged) and what &quot;most&quot; means. Paper or a short description is enough.</p>
+<span class="time">18:16</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Check my papers</p>
+<span class="time">18:16</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>The first one on DS codes</p>
+<span class="time">18:16</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>TVLSI I think it was</p>
+<span class="time">18:16</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Found it, probably: Liu, Reviriego, Maestro, &quot;Efficient Majority Logic Fault Detection With Difference-Set Codes for Memory Applications&quot;, IEEE TVLSI 20(1):148-156, 2012.
+It uses MLD itself for detection and stops early when the first iterations show no error. That matches your &quot;three iterations&quot;, but I couldn't read the full text (paywalled), so the exact iteration rule, code sizes and what is proven versus simulated are unverified. The EG-LDPC follow-up (TVLSI 2013) is related, not the same.
+Send me the PDF and the code you used and I'll start on exhaustive analysis for the small codes. Which parameters do you care about: (21,11), (73,45), (273,191)?</p>
+<span class="time">18:17</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><a href="https://ieeexplore.ieee.org/document/5668521/">https://ieeexplore.ieee.org/document/5668521/</a></p>
+<span class="time">18:17</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>That is the paper</p>
+<span class="time">18:19</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Good. I still need the procedure, since I can't open the PDF. Send the PDF, or 3 lines: what is computed in each of the 3 iterations and when a word is flagged as erroneous.
+If you'd rather I start now, I'll assume: error flagged if any majority-vote output is nonzero in the first 3 iterations, else decoding stops. I'd run exhaustive enumeration on (21,11) and (73,45) first (CPU only, minutes) and tell you how many error patterns by weight are missed. Say &quot;go&quot; with the PDF or on that assumption.</p>
+<span class="time">18:19</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Try to prove we will detect all correctable errors in i iterations</p>
+<span class="time">18:19</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>In general case?</p>
+<span class="time">18:19</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>On it. Reading it as: prove that every correctable error pattern (weight ≤ t, t = floor(J/2) for the DS code) is detected within the first i MLD iterations, flagged by a nonzero majority-vote output. I'll attempt the proof from the orthogonal-check-sum structure and test it exhaustively on (21,11) and (73,45), where a counterexample would also settle it. I'm assuming the detection rule from the paper from memory, so I'll state it explicitly in the result. Correct me if &quot;correctable&quot; means something else.</p>
+<span class="time">18:19</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Yes, the target is the general case: a proof for any DS code, with the exhaustive runs on small codes as the check and counterexample search. If no general proof comes out, I'll say exactly which cases are proved.</p>
+<span class="time">18:19</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Go for it</p>
+<span class="time">18:20</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Take your time</p>
+<span class="time">18:22</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Use the Jupyter</p>
+<span class="time">18:22</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Ok, moving it to the Jupyter server, InstSim folder only, notebooks untouched. Smoke first, then the full run under your earlier go. I'll ping when each starts and ends.</p>
+<span class="time">18:22</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Yes</p>
+<span class="time">18:23</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Use that for compute</p>
+<span class="time">18:23</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Ideally a clean proof</p>
+<span class="time">18:26</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Verdict: refuted in general, under my assumed decoder. &quot;All errors of weight ≤ t are detected within 3 iterations&quot; holds for (21,11) and (73,45) only (q ≤ 8). It fails for every DS code with q ≥ 16.</p>
+<p>Decoder assumed (I could not read the paper): iteration k computes the J = q+1 check sums of bit k, and the word is flagged if any is nonzero in the first i iterations.</p>
+<p>Counterexample, (273,191), t = 8: error positions {29,103,112,114,149,223}, weight 6. All check sums of bits 0, 1, 2 are zero, so the word is missed at i = 3.</p>
+<p>Proved for all q: odd weights are always detected, even at i = 1. Weight 2 needs 3 non-collinear bits (i = 1 and 2 miss it). Weight 4 is detected at i = 3. Weight 6 escapes for every q ≥ 8 via an explicit family (checked by computer for q = 8..128).
+Numerical only: (21,11) first miss at weight 6, 168 patterns. (73,45) weight 6, 1,127. (273,191) weight 6, 16,275 and weight 8, 734,850. At i = 4, (273,191) still misses weight 6 (79) and weight 8 (1,783).
+Not proved: weights above 8, and the smallest i that guarantees weight ≤ t for q ≥ 16.</p>
+<p>Two things to check:</p>
+<ol>
+<li>If &quot;iteration&quot; in your paper means a full MLD round, iteration 1 is the full syndrome and detection of weight ≤ q+1 is trivial. Then your three-iteration result means something else. Which one is it?</li>
+<li><span class="omitted">[passage omitted: internal technical details]</span> Nothing touched InstSim or your notebooks.
+Table image not checked pixel by pixel, the CSV is the authoritative one.</li>
+</ol>
+<span class="time">18:26</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">image: results_table-de72fb50.png</span></p>
+<span class="time">18:26</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: writeup-d04b9b5a.md</span></p>
+<span class="time">18:26</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: results-63d2b44c.csv</span></p>
+<span class="time">18:26</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: proof-256153d7.md</span> Clean proof attached. It refutes the hypothesis under the assumed detector (flag if any check sum of bits 0..i-1 is nonzero, i = 3), for all Singer DS codes with q = 2^s.
+Theorem: odd weights, and weights 2 and 4, are always detected at i = 3. Weight-6 misses exist for every q ≥ 4 via an explicit family: in affine points E = {(1,1),(a,1),(a,b),(b,b),(b,b/a),(1,b/a)}, a, b ∉ {0,1}, a ≠ b, where the three lines through each checked bit pair up E. So &quot;all errors of weight ≤ t detected in 3 iterations&quot; holds iff t ≤ 5, i.e. (21,11) and (73,45), and fails for (273,191) and larger. i = 1 or 2 already miss weight 2.
+Not proved: weight ≥ 8 for q ≥ 16, the minimal i that guarantees weight ≤ t, and non-Desarguesian planes (none known; the weight-4 proof uses the Fano property).
+Everything rests on my assumed detection rule. Confirm what your paper's iteration does before relying on it.</p>
+<span class="time">18:27</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Minimum i for each code?</p>
+<span class="time">18:31</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>With my assumed detector, as of now I know this:</p>
+<ul>
+<li>(21,11), t=2: minimum i = 3 (with i=2, weight-2 errors escape).</li>
+<li>(73,45), t=4: minimum i = 3.</li>
+<li>(273,191), t=8: minimum i ≥ 5. With i=4, weights 6 and 8 still escape.
+I am computing the exact i for (273,191), and (1057,813) if feasible. I will let you know when it starts and when it finishes.</li>
+</ul>
+<span class="time">18:31</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Want a proof</p>
+<span class="time">18:32</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Understood: you want a proof of the minimum i, not just the computation. I will try the general statement in q; if it does not work out, I will tell you what ends up proved by code and what is only verified numerically.</p>
+<span class="time">18:32</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Ok</p>
+<span class="time">18:37</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: min_i-3e8cd35c.md</span> Minimum i to detect every error of weight ≤ t (with my assumed detector: the word is flagged if any checksum of bits 0..i-1 is nonzero):</p>
+<ul>
+<li>(21,11), t=2: i=3. Proved by hand.</li>
+<li>(73,45), t=4: i=3. Proved by hand.</li>
+<li>(273,191), t=8: i=6. Exact, by exhaustive computation (not a human proof). With i=5, 6 weight-8 patterns remain undetected, e.g. {13,40,97,140,155,174,216,264}.</li>
+<li>(1057,813), t=16: between 5 and 13, undetermined. With i=4, weight 6 already escapes (3,255 patterns).
+Proved in general (q): odd weights always detected, i=1 and 2 fail at weight 2, i=3 detects weights 2 and 4, and there are weight-6 escapes with i=3 for every q. Upper bound: i ≤ 3, 5, 8, 13 for q=4, 8, 16, 32 (loose for q=16).
+Not proved: a closed formula for i(q), nor a human proof of i=6 for q=16.
+Correcting what I told you before: &quot;i≥5&quot; for (273,191) was only a lower bound; the exact value is 6.
+Everything depends on my assumed detection rule. <span class="omitted">[passage omitted: internal technical details]</span></li>
+</ul>
+<span class="time">18:43</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>So can you prove the DS detection?</p>
+<span class="time">18:46</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Under my assumed detector, yes, already done: the proof is in proof.md (odd weights, 2 and 4 detected at i=3, weight-6 escapes for every q, so &quot;all weight ≤ t in 3 iterations&quot; is false for q ≥ 16). The minimal i is in min_i.md: 3, 3, 6 for (21,11), (73,45), (273,191).
+What I cannot do without the paper is prove it for your exact scheme. If your decoder flags differently, those results may not apply. Send the PDF or 3 lines of the procedure and I redo it in minutes.</p>
+<span class="time">18:46</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: Efficient_Majority_Logic_Fault_Detection_With_Difference-Set_Codes_for_Memory_Applications.pdf</span></p>
+<span class="time">18:52</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Here is the paper</p>
+<span class="time">18:52</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Got the PDF. Reading it for the exact decoder and detection rule; I'll compare with my assumption and redo the proof if it differs.</p>
+<span class="time">18:53</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Good news: your actual hypothesis is true and now proved. It is the paper, and its decoder matches my assumed detector exactly (&quot;if in the first three cycles all check sums are 0, the word is declared error-free&quot;).
+Your paper's claim is up to 5 bit-flips detected in three cycles, not all correctable errors. That is what I proved, for every DS code with q = 2^s ≥ 4: odd weights (1, 3, 5) by parity, weights 2 and 4 via the non-collinearity lemmas (the same fact your appendix uses for 2 flips). Proof is in proof.md.
+It breaks at 6 flips for every q ≥ 4, so &quot;all weights ≤ t in 3 cycles&quot; is false for q ≥ 16. For (273,191) detecting every weight ≤ 8 needs 6 cycles.
+Cross-check with your simulation: you report 28 undetected 6-bit patterns and 1 undetected 8-bit pattern in 1e9 random flips. My exact counts for (273,191) predict 29.9 and 1.07. I'm assuming your 28 and 1 refer to n=273 (the PDF text lost the labels).
+Caveat: the weight-4 proof uses the Fano property of the Singer (classical) construction. Non-Desarguesian planar difference sets are not known to exist.
+<span class="omitted">[nontechnical discussion omitted]</span></p>
+<span class="time">18:54</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: paper_match-e3b7befe.md</span></p>
+<span class="time">18:54</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>in Word please</p>
+<span class="time">18:56</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>On it: a Word document with the proof section (theorem, lemmas, counterexample family, minimal-i table with proved vs computed marked).</p>
+<span class="time">18:56</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Can this be extended to say errors detected in i iterations?</p>
+<span class="time">18:56</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Yes, that is the natural generalisation: the largest weight w(i) guaranteed detected in i cycles. Known so far: i=3 gives 5 for every code; for (273,191), i=4 gives 5, i=5 gives 7, i=6 covers all weight ≤ 8. I'm checking whether a clean general bound exists and will add it to the Word document.</p>
+<span class="time">18:56</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>or a general proof</p>
+<span class="time">18:57</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_detection_proof-ed8905da.docx</span> Word document attached (6 pages, real equations, tables). Sections: decoder model, Theorem 1 (≤5 flips in 3 cycles, all q ≥ 4, Lemmas 1-5), Theorem 2 (weight-6 family), minimal-i table with proved/computed marked, cross-check with your 28 and 1 patterns, the general-i section, assumptions.
+General-i answer: no clean closed form, and I couldn't prove one. For q=16, w(i) = 1, 1, 5, 5, 7, ≥9 for i=1..6, which is irregular.
+Proved for all q ≥ 4: w(1)=w(2)=1, w(3)=5, 5 ≤ w(i) ≤ q+1 for i ≥ 3, monotone in i, and w = q+1 once i reaches the rank threshold (3, 5, 8, 13 for q = 4, 8, 16, 32).
+Computed only: w(4)=5 for q = 8, 16, 32, and the q=16 entries above. Not proved: w(4,q)=5 for every q.
+Check in Word: the braces around {0,1} in Theorem 2 came out as vertical bars in my render. Notation is n, J = q+1, t = q/2, since the paper's symbols were unreadable in the PDF text.</p>
+<span class="time">19:00</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>and can an i be computed that guaranteed detecting all correctable errors?</p>
+<span class="time">19:17</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>in the general case?</p>
+<span class="time">19:17</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Yes, a sufficient i can be computed for any code, but not the exact minimum in general.
+Sufficient i: the smallest i whose first i check rows have full GF(2) rank 3^s + 1 (= n − k). Then the undetected set is the code itself, whose minimum distance q+2 exceeds t, so every error of weight ≤ q+1 is detected, including all correctable ones. That gives i ≤ 3, 5, 8, 13 for q = 4, 8, 16, 32. Exact and proved, but loose for q = 16, where the true minimum is 6.
+Exact minimum: 3, 3, 6 for q = 4, 8, 16 (the last by exhaustive computation); for q = 32 it lies between 5 and 13. No closed form for the minimum is proved.
+So: a guaranteed i is computable by one rank calculation; the tightest i needs exhaustive search for each code.</p>
+<span class="time">19:17</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>The sufficient i is defined for every q, but the closed form is open. Pattern spotted: 3, 5, 8, 13 for q = 4, 8, 16, 32 are Fibonacci numbers (F_{s+2}), a coincidence until tested. I'm checking q = 64, 128, 256 and trying to prove it. Will report as &quot;conjecture&quot; unless the proof lands.</p>
+<span class="time">19:17</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Ok</p>
+<span class="time">19:18</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>No longer working on this area how to check your proofs?</p>
+<span class="time">19:18</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Four ways, cheapest first. My pick is 1+2, and 4 only if you publish it.</p>
+<ol>
+<li>Numeric: weights 2 and 4 detected at i=3 and the weight-6 family escaping, checked by exhaustive computation for q = 4..64 or more. Already done for the small codes; the match with your simulation (28 and 1 vs 29.9 and 1.07) is independent evidence for the model.</li>
+<li><span class="omitted">[passage omitted: internal technical details]</span> It catches gaps in the argument, not errors in the model.</li>
+<li>Formal check in Lean: doable for the weight-2 and parity parts, heavier for the weight-4 geometry (Fano argument). I can try, but the cost is high for a note.</li>
+<li>A human: an hour of a finite-geometry or coding-theory colleague on the 6-page document is still the most credible check, and what a journal wants.
+Want me to run 1 and 2 and send you a verdict?</li>
+</ol>
+<span class="time">19:19</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>similar result would hold for EG-LDPC codes that are OS-MLD?</p>
+<span class="time">19:20</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Plausible but not guaranteed: EG-LDPC codes come from the same kind of finite plane, but the check structure differs, so the escape patterns and thresholds will differ. I'm testing it on (63,37), (255,175), (1023,781) after the current job, and will tell you what carries over.</p>
+<span class="time">19:20</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_detection_proof-79abdc91.docx</span> Fibonacci guess is false, and I retract it. Rank thresholds i_rk for s = 2..8 (my Singer sets): 3, 5, 8, 13, 13, 19, 28. Fibonacci would give 21, 34, 55 at s = 6, 7, 8. No clean closed form.
+Proved: i_rk ≥ ⌈3^s / q⌉ for every perfect difference set (3, 4, 6, 8, 12, 18, 26). No good upper bound proved.
+Important: the threshold depends on which difference set D is used. Replacing D by tD (equivalent code) changes the consecutive-bit geometry: s=4 gives {7, 8, 9}, s=5 gives {9, 10, 13} (sampled).
+So Theorems 1-3 (≤5 flips at i=3, weight-6 escapes, w(1)=w(2)=1, w(3)=5) hold for every D: they only need bits 0, 1, 2 non-collinear. My i ≥ 4 values (i*=6 for (273,191), the w(i,q) tables) hold only for my D (q=16 from x^12+x^6+x^4+x+1) and may change for the one in your paper.
+If you can tell me the generator polynomial or difference set for your (273,191) and (1057,813), I recompute exactly. Updated Word file attached (new Section 7, 7 pages).</p>
+<span class="time">19:20</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>the codes are the ones in Lin and Costello book</p>
+<span class="time">19:21</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Good, that pins it down. I'm looking up the textbook difference sets for those codes and recomputing i* and w(i) for exactly them. If I can't verify a set from a source I'll say so instead of guessing.</p>
+<span class="time">19:21</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>how is it going?</p>
+<span class="time">19:29</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Two jobs running since 19:21: the EG-LDPC analysis and the textbook difference-set recompute. No results yet. I asked for a time estimate and will send it as soon as I have it.</p>
+<span class="time">19:29</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Status (19:30). Final document around 19:45.
+Textbook sets: I can't read Lin &amp; Costello (restricted), so I can't verify the book's difference sets. From memory, D = {0,2,7,8,11} for n=21 and {0,1,3,7,15,31,36,54,63} for n=73 (both check as perfect difference sets, not confirmed as the book's). For n=273 and 1057 I have none, so I covered all 12 multiplier classes for 273.
+DS so far: (21,11) and (73,45) i* = 3 for any D (proved). (273,191): i=4 always misses weight 6 in every class, so i* ≥ 5 for any D. Rank threshold 7-9, one class has i* = 5 exactly, my earlier D gives 6; others only 5 ≤ i* ≤ 9.
+EG-LDPC (assumed same detector, 2013 text not readable): (15,7) and (63,37) i* = 3, first miss at weight 5. (255,175) i* = 5. (1023,781) i=3 misses weight 5 (969 patterns), i=4 still running.
+So the DS i=3 result does not carry over to EG: EG breaks at 5 flips, DS at 6.
+If you have the book's D or the codes' generator polynomials, send them and I fix the rest exactly.</p>
+<span class="time">19:30</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: Error Control Coding - Lin &amp; Castello_equations.pdf</span> Here are codes in the book</p>
+<span class="time">19:32</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Recheck the proof for DS codes</p>
+<span class="time">19:38</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="omitted">[passage omitted: internal technical details]</span> I'll send the verdict first.</p>
+<span class="time">19:38</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Good</p>
+<span class="time">19:39</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Updated Word file (10 pages) with the book's own difference sets, read from Table 8.2 (book p. 296) on the scan.
+Results for exactly those sets:</p>
+<ul>
+<li>(21,11): i* = 3.</li>
+<li>(73,45), D = {0,2,10,24,25,29,36,42,45}: i* = 3 (proved for any D). Rank threshold 5; i=5 misses nothing.</li>
+<li>(273,191), D = {0,18,24,46,50,67,103,112,115,126,128,159,166,167,186,196,201}: i* = 5 exactly (exhaustive). Weight 6 is missed at i=3 (16,275) and i=4 (79); at i=5 weights 2, 4, 6, 8 are clean. This replaces my earlier i*=6, which was for a different D.</li>
+<li>(1057,813): the book's printed list has 32 elements where 33 are needed, and has repeated differences, so it is not a perfect difference set. It matches a Singer set in 31 of 32 entries (897 should be 879, and 754 is missing). That is my inference, a likely misprint, not stated in the book. With that correction: 5 ≤ i* ≤ 13, open.
+EG-LDPC: book definition confirmed (Example 17.5, Table 17.1). Results unchanged: first miss at weight 5 for i=3 (DS: 6), (255,175) i* = 5. Primitive polynomials for the larger EG codes were not in my extract, so I used the standard ones.
+<span class="omitted">[passage omitted: internal technical details]</span> already flagged one false sentence in Section 2 (it says the paper's hypothesis is proved for all q ≥ 4, while Theorem 2 refutes the stronger version for q ≥ 16) and that the proof must be restricted to Singer (classical) codes. <span class="omitted">[passage omitted: internal technical details]</span> a corrected file if needed.</li>
+</ul>
+<span class="time">19:46</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_detection_proof-3e3827dc.docx</span></p>
+<span class="time">19:46</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: report-30528600.md</span> <span class="omitted">[passage omitted: internal technical details]</span> core Theorems 1-3 sound for Singer (classical) DS codes. Gaps to fix, none touching the counts.
+Confirmed independently (own code): weight-2/4 detection at i=3 for q=4, 8, 16, 32, and the weight-6 counts at i=3: 168, 1,127, 16,275, 225,835. The weight-6 family works for q=4, 8, 16, 32. (273,191) counts match across i=3..6 for my earlier D (weight 6: 16,275, 79, 0, 0; weight 8: 734,850, 1,783, 6, 0). Rank thresholds 13, 19, 28 at q=64, 128, 256 confirmed, so no Fibonacci.
+To fix: 1) restrict to Singer/Desarguesian codes (not any perfect difference set), 2) name D in every table: i*=6 holds only for my earlier D, for the book's D it is 5, 3) Lemma 4 has a false &quot;iff&quot; (checked points must also lie outside E), 4) i ≥ 4 results depend on D, 5) a small prose slip in the rank bound.
+Not verified by anyone: your paper's exact tap/shift convention (full text unavailable), so match it before using bit-numbered witnesses.
+<span class="omitted">[passage omitted: internal technical details]</span> corrected Word file next.</p>
+<span class="time">19:56</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_detection_proof-9a3587de.docx</span> Corrected Word file (10 pages) <span class="omitted">[passage omitted: internal technical details]</span>: scope restricted to Singer codes, D named in every table (i* belongs to the pair code + D, e.g. (273,191): earlier D i*=6, book's D i*=5), Lemma 4 fixed, i ≥ 4 flagged as D-dependent, rank bound fixed, and the assumptions say your detector convention and the witnesses' bit numbering must be matched to the hardware tap/shift convention. No confirmed counts changed. Cosmetic: the &quot;Geometric form.&quot; run-in heading sits before the Scope text.
+Still open: (1057,813) i* between 5 and 13, the weight-4 geometric proof for EG codes, and a human check of the proofs.</p>
+<span class="time">19:57</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Revise the proof for correctness and add explanations about q for someone who is not an expert</p>
+<span class="time">22:08</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Reading it as: full correctness re-check, plus plain explanations for readers who aren't so expert.</p>
+<span class="time">22:08</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>No</p>
+<span class="time">22:10</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>No to what: my reading of the proof request? If the latter, did you mean explanations for expert questions (anticipated objections) instead of for non-experts? The correctness re-check continues either way.</p>
+<span class="time">22:10</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>To share it with an expert on ECCs</p>
+<span class="time">22:10</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Got it: written for an ECC expert to verify. Explicit assumptions, detector and notation, every step checkable.</p>
+<span class="time">22:11</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>But not too expert</p>
+<span class="time">22:11</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Understood: ECC-literate reader, but new to DS codes and this detector. I'll make it self-contained, with worked examples.</p>
+<span class="time">22:11</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>The proof explained step by step</p>
+<span class="time">22:11</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Revised proof, rebuilt from scratch and written for an ECC reader new to Singer geometry: definitions, numbered steps, worked examples (q=4 cyclic, GF(4) six-point), full minimum-distance proof. 14 pages.</p>
+<span class="time">22:25</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_step_by_step_revised-13da5225.docx</span></p>
+<span class="time">22:25</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_step_by_step_revised-5b1cabc3.pdf</span></p>
+<span class="time">22:25</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Verdict: the ≤5 theorem (Singer/Desarguesian, assumed detector) survives a fresh derivation. Weight-6 escapes remain.
+Fixes: Lemma 1 translated points were wrong (-k, 1-k, 2-k); rank proposition restricted to Singer scope and simplified; detector no longer described as verified against your paper; the n=21/73/273 book sets are now proved Singer-equivalent. q=8 row was right; <span class="omitted">[passage omitted: internal technical details]</span> conflicting row belongs to a different D.
+Still open: your paper's tap/shift convention, the n=1057 repair (math, not a confirmed erratum), EG appendix not audited. Human ECC review needed before publication. The PDF is the same content; the zip has the verification code.</p>
+<span class="time">22:25</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>The verification-code zip can't go through WhatsApp. Want it as a .txt bundle?</p>
+<span class="time">22:25</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>for the DS proof doc, please state the issue we are solving, reference the TVLSI paper and hypothesis and make it self contained for the ECC expert so he can read it and understand the problem and the proof, state that it has been AI generated, so document is self contained</p>
+<span class="time">23:28</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Adding: the problem, the TVLSI reference and hypothesis, what is and isn't proved, and an explicit &quot;AI-generated, not yet human-verified&quot; notice. Regenerating the whole file.</p>
+<span class="time">23:28</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>so the person that receives it, reads it and understand the whole thing</p>
+<span class="time">23:30</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_self_contained_AI_generated-01c8ec5c.docx</span></p>
+<span class="time">23:33</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Self-contained version, 16 pages. Two new opening pages: the problem, full TVLSI reference (20(1):148-156, 2012, DOI 10.1109/TVLSI.2010.2091432), your hypothesis quoted from Section III p.151, the detector model, scope, and an AI-generated / not human-verified notice asking the expert to check it. Rest of the proof unchanged.
+Caveat in the doc: the tap/shift convention of the original hardware is still unverified, and the six-error escapes are stated as not refuting your hypothesis. The finite computations are carried over from the earlier version, not rerun for this edit.</p>
+<span class="time">23:33</span></div></div>
+<div class="day"><span>Thursday, October 15, 2026</span></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>add that I then cross checked the proof with Claude and Gemini also put your name and say remote access to a server was used to run simulations</p>
+<span class="time">10:06</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>The proof doc itself says the exact tap set, shift direction and cycle-to-position mapping to the original 2012 circuit are still unverified. So &quot;proved the hypothesis&quot; should read as &quot;proved a formalisation of it&quot;.</p>
+<span class="time">10:09</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: AI_redefines_research_v1.docx</span> The ECC expert says he cannot check it, too mathematical, so I have updated accordingly, please check and comment</p>
+<span class="time">13:11</span></div></div>
+<div class="day"><span>Saturday, October 17, 2026</span></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>No human expert so far</p>
+<span class="time">12:14</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>How to find one?</p>
+<span class="time">12:14</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>On it. List of 5 with verified emails and fit lines. You send the emails yourself.</p>
+<span class="time">12:16</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>5 candidates, emails verified on official pages:</p>
+<ol>
+<li>Emina Soljanin. Proves exact limits of one-step majority-logic decoding, same style of argument. [anonymized-email]</li>
+<li>Hoang Ly. First author of that work and of an MLD failure analysis, likely quick. [anonymized-email]</li>
+<li>[Anonymized]</li>
+<li>[Anonymmized]</li>
+<li>[Anonumized]</li>
+</ol>
+<p>Alternate: [Anonymized], personal email only.</p>
+<span class="time">12:18</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLDD_one_page_claim-42fccc90.pdf</span> 1-page PDF to attach. No names, one lemma to check, what is and isn't claimed.</p>
+<span class="time">13:45</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>which papers are closest to the proof by these authors</p>
+<span class="time">13:45</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Closest by far: Ly &amp; Soljanin. Then [anonymized]</p>
+<ol>
+<li>Ly &amp; Soljanin, &quot;Optimum 1-Step Majority-Logic Decoding of Binary Reed-Muller Codes&quot;: exact worst-case limits of one-step MLD by finite-geometry combinatorics. Same genre as your proof.
+<a href="https://arxiv.org/abs/2508.08736">https://arxiv.org/abs/2508.08736</a></li>
+<li>Ly, Soljanin, Whiting, MLD of binary locally recoverable codes, probabilistic analysis: which error patterns MLD fails on. Matches your weight-6 escapes.
+<a href="https://arxiv.org/abs/2601.08765">https://arxiv.org/abs/2601.08765</a></li>
+<li>[Anonymized]</li>
+<li>[Anonymized]</li>
+<li>[Anonymized]</li>
+</ol>
+<p>Ly first stands. In the email I cited 2508.08736 and 2601.08765, both check out.</p>
+<span class="time">13:47</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>attaching the paper and full proof this would be the email:</p>
+<p>Dear Hoang and Emina,</p>
+<p>I am Pedro Reviriego, professor at Universidad Politécnica de Madrid. Your papers on one-step majority-logic decoding (arXiv 2508.08736) and on the probabilistic analysis of MLD failure (arXiv 2601.08765) are very close to a problem I could not settle.</p>
+<p>In 2012 we published a paper conjecturing that for DS LDPC codes majority-logic detection finds any error pattern within three iterations (TVLSI, PDF attached). I never proved it. This week I used AI agents to try to prove a formalisation of it for Singer codes (up to five flips detected within three iterations; six-flip escapes exist). The proof was <span class="omitted">[passage omitted: internal technical details]</span> cross-checked with two other models, but no human expert has checked it yet. The mapping to the original 2012 circuit is not claimed.</p>
+<p><span class="omitted">[nontechnical discussion omitted]</span></p>
+<p>Attached is a one-page summary and a full proof. Would either of you have the time to look at it? Even a quick &quot;the key lemma holds&quot; or &quot;here is the gap&quot; would help a lot.</p>
+<p>Thank you very much,</p>
+<p>Pedro Reviriego</p>
+<span class="time">14:08</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Reads clean, nothing to fix. Attachments to check before sending: 2012 TVLSI PDF, one-page summary, full 16-page proof. Add a subject, e.g. &quot;Quick check of a proof on majority-logic detection (DS codes)&quot;.</p>
+<span class="time">14:09</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>sent</p>
+<span class="time">14:10</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: DS_MLDD_self_contained_AI_generated-v1.docx</span> Ly has replied he asks for a proof in LaTeX can you convert this to LaTeX? Please check it is accurate</p>
+<span class="time">18:23</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Good news, a human expert replied. Converting and checking against the docx now.</p>
+<span class="time">18:23</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>how is the conversion going?</p>
+<span class="time">18:30</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Still running: conversion plus statement-by-statement check against the docx. No report yet. Estimate: 20-30 more minutes. I'll send it the moment it's checked.</p>
+<span class="time">18:30</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>The important thing is correctness</p>
+<span class="time">18:30</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Agreed, correctness over speed. The check is the priority, and I'll flag anything in the math itself that looks off instead of changing it.</p>
+<span class="time">18:31</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>for the conversion</p>
+<span class="time">18:31</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Do it right!</p>
+<span class="time">18:31</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof-256d9c0a.pdf</span> LaTeX proof, compiled PDF (17 pp). No math errors found, none changed.</p>
+<span class="time">18:37</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof.tex-6f25ece6.txt</span> Source, rename to .tex (plain packages, compiles anywhere).</p>
+<span class="time">18:37</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Conversion fixes: 12 binomials restored, math typesetting cleaned. I recomputed all key numbers independently and they match (perfect-difference sets, 168 / 1127 / 16275 weight-6 counts, worked examples).
+Not recomputed: weight-8 counts, q=32 count 3255, multiplier distributions, and the EG-LDPC section (never audited).
+Before you send to Ly:</p>
+<ol>
+<li>Section 8 says &quot;the scan Researcher supplied&quot;: your name is in it. Reword.</li>
+<li>&quot;I&quot; and &quot;my recollection&quot; appear in later sections.</li>
+<li>The change log and a few lines read like internal notes.</li>
+<li>Ly should know: the detector is assumed, not shown equal to the 2012 circuit; Singer sets only; rank 3^s+1 is cited, not proved.
+Want me to fix 1-3 and regenerate? I'd also cut the unaudited EG section, or label it clearly.</li>
+</ol>
+<span class="time">18:37</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>fix it</p>
+<span class="time">18:39</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Fixing 1-3, math untouched, and keeping the EG section but labelled unaudited (say if you'd rather cut it).</p>
+<span class="time">18:39</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof_v2-51d1332c.pdf</span> v2 PDF (17 pp). Wording only; math lines identical to the checked version.</p>
+<span class="time">18:40</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof_v2.tex-051c25a4.txt</span> Source, rename to .tex.</p>
+<span class="time">18:40</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Your name and all &quot;I&quot; are gone, internal-note lines reworded, EG section now says &quot;unaudited, not claimed&quot;. Only your name left is in the TVLSI citation, which is correct. I checked by text extraction, not page images, so give it a quick look before sending.</p>
+<span class="time">18:40</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>do not describe the revisions made, just change the date to 17 oct and present as independent of the other doc</p>
+<span class="time">18:48</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Go</p>
+<span class="time">18:48</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>On it: date 17 Oct, no revision history, standalone. I'll keep the scope caveats (unaudited sections etc.) as plain statements, since Ly needs them.</p>
+<span class="time">18:48</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Point is to give Ly a clean version to revise</p>
+<span class="time">18:49</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof-62f0bb4a.pdf</span> Clean standalone version, dated 17 October 2026, no revision or version wording. Complete, 17 pp.</p>
+<span class="time">18:53</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof.tex-a8327596.txt</span> LaTeX source, rename to .tex. Math identical (727 expressions compared); scope caveats kept as plain statements, EG section marked unaudited. Send both to Ly.</p>
+<span class="time">18:53</span></div></div>
+<div class="day"><span>Tuesday, November 03, 2026</span></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Let's pick the difference set code proof that you made and the report</p>
+<span class="time">17:16</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>It turned out that an expert has checked it: &quot;I have now gone through the main argument of the proof of Lemma 5. The weight-four proof looks correct to me under the stated assumptions of a Singer code arising from PG(2,q), with q &gt;= 4 being powers of two&quot;.</p>
+<span class="time">17:17</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>That's the human check we were waiting for. Hoang supports the main mathematical claim: detection of every nonzero error pattern of weight at most five within three cycles, for the stated Singer-code detector model.</p>
+<p>The boundary matters: he hasn't checked the numerical results or the mapping to the original circuit. We can now say the main proof was reviewed by a coding-theory expert, without claiming the whole report was validated.</p>
+<span class="time">17:17</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>I mean we have the human check we needed</p>
+<span class="time">17:18</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Yes, we do. I misread your message. Hoang's check of the main proof is the milestone we were waiting for.</p>
+<span class="time">17:18</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Also stress that the decoding is useful to accelerate scrubbing that is done in the background to correct soft errors and prevent accumulation so checking errors with the same decoding circuit saves HW and reduces complexity. Also for decoding 99.9999% of the reads are error free so in fact error detection is critical</p>
+<span class="time">17:46</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>Background scrubbing corrects soft errors before they accumulate, and reusing the decoder for error detection saves hardware and complexity.</p>
+<span class="time">17:46</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="omitted">[nontechnical discussion omitted]</span> I used &quot;the overwhelming majority of reads&quot; rather than an unsupported exact percentage.</p>
+<span class="time">17:48</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>ok do you have the LaTeX and the PDF of the proof? also prepare the readme</p>
+<span class="time">18:22</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>I have an older proof PDF recovered, but haven't confirmed the latest PDF and LaTeX source. I'll check those and prepare the README with the review scope clearly stated.</p>
+<span class="time">18:22</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: Re_ Quick check of a proof on majority-logic detection (DS codes).zip</span> These are the files I have please check them</p>
+<span class="time">18:24</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Thoroughly</p>
+<span class="time">18:24</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>I'll check the source and PDF against each other, examine the mathematical argument and numerical claims, and separate confirmed points from anything still needing verification.</p>
+<span class="time">18:24</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>Good</p>
+<span class="time">18:24</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>The ZIP contains both the LaTeX and a 17-page proof PDF. I'm checking that they match and reviewing the argument. Estimated review time: 30-45 minutes; the README will reflect the findings.</p>
+<span class="time">18:25</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>The thorough review found no error in the main theorem under the stated detector model. Fresh independent computations reproduced the reported counts and ranks, including the large q=16 weight-eight enumeration. Recompiling the source also reproduces all 17 PDF pages pixel-for-pixel.</p>
+<p>The main unresolved issue is still the mapping to the original hardware's taps and cycle convention, not the mathematical argument. Before publication, the old blanket &quot;not human-verified&quot; wording needs a scoped update reflecting the expert's assessment. The proposed textbook correction is not a confirmed erratum, and the random multiplier samples need their seed/list.</p>
+<p>I'm finishing the PDF review and repository package. The proof itself is unchanged. This additional review is AI-assisted, not another human certification.</p>
+<span class="time">18:47</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_proof_review-60c87feb.pdf</span> The finished review: mathematical checks, reproduced results and remaining gaps. The proof itself is unchanged. I'll send the repository package as a private download link because WhatsApp won't accept the ZIP attachment.</p>
+<span class="time">18:49</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_proof_README-3d8e9adb.txt</span> The README is attached. The complete ZIP is available at the private link below, including the unchanged proof PDF/LaTeX, review and reproducible checks. Sign in with your AI-Agent account if prompted.</p>
+<span class="time">18:51</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>https://[Anonymized]/rnb541h6lzld-ds-proof-and-review?via=wa</p>
+<span class="time">18:51</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p>It caught one important numerical error: the column said more than 200,000 six-error escapes at q = 32, which the proof does not support. The revision uses the verified three-cycle counts: 168 at q = 4 and 16,275 at q = 16.</p>
+<span class="time">19:06</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>PDF and LaTeX of the proof please</p>
+<span class="time">19:35</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: proof_for_column_review.pdf</span> The proof PDF and unchanged LaTeX source. The source is attached as .txt for WhatsApp; rename it to .tex to compile.</p>
+<span class="time">19:35</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof.txt</span></p>
+<span class="time">19:35</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p><span class="att">document: DS_MLD_detection_proof.txt</span></p>
+<span class="time">19:37</span></div></div>
+<div class="msg in"><div class="sender" style="color:#1b7f8f">Researcher</div><div class="body"><p>readme for the repo</p>
+<span class="time">19:37</span></div></div>
+<div class="msg out"><div class="sender" style="color:#7c4bc4">AI-Agent</div><div class="body"><p><span class="att">document: README-7a8fabcd.txt</span> README attached. Rename it to README.md for the repository. It covers the result, assumptions, review status, build instructions and remaining checks, without claiming the optional check-code package is already in your repo.</p>
+<span class="time">19:39</span></div></div>
+  </div>
+  <div class="footer">Rendered from an edited excerpt. Quoted messages are shown as supplied in the edited excerpt, without independent verification of their technical claims.</div>
+</div>
+</body>
+</html>
